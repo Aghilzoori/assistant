@@ -95,9 +95,6 @@ class ChatView(View):
 
         text = form.cleaned_data["text"].strip()
 
-        if not text:
-            return HttpResponseServerError("پیام نمی‌تواند خالی باشد.")
-
         use_web_search = request.POST.get("use_web_search") == "1"
         use_code_model = request.POST.get("use_code_model") == "1"
         profile = request.user.profile
